@@ -1,0 +1,19 @@
+|FHIR property|Mapping Inhalt|HL7v2 Quelle|
+|---|---|---|
+|Encounter.type|	Kontakt-Ebene / Kontaktart||
+|Encounter.status	|Status des Falls||
+|Encounter.class	|Kontaktklasse||
+|Encounter.period.start|	Fall.Einrichtungskontakt.Beginndatum|
+|Encounter.period.end|	Fall.Einrichtungskontakt.Enddatum|
+|Encounter.serviceType	|Fachabteilung(-disziplin)||
+|Encounter.reasonCode|	Fall.Einrichtungskontakt.Aufnahmegrund|
+|Encounter.extension:Aufnahmegrund	|Aufnahmegrund||
+|Encounter.hospitalization.dischargeDisposition|	Fall.Einrichtungskontakt.Entlassungsgrund|
+|Encounter.diagnosis.condition	|Referenz auf Diagnose||
+|Encounter.diagnosis.use.coding|Diagnose(-sub)typ||
+|Encounter.hospitalization.admitSource	|Fall.Einrichtungskontakt.Aufnahmeanlass||
+|Encounter.location	|Kontaktort||	
+|Encounter.location.physicalType	|Kontaktort Art||
+|Encounter.subject	|Referenz Patient||
+|Encounter.identifier|Aufnahmenummer und Indentifikator||
+|Encounter.serviceProvider| Verantwortliche Orgnisationseinheit
