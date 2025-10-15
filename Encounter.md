@@ -3,8 +3,8 @@
 |Encounter.type|	Kontakt-Ebene / Kontaktart||
 |Encounter.status	|Status des Falls - Inhalt hängt von Kontakteben ab| Relevante Felder Enlassungszeitpunkt `PV1.45.1`; `MSH.9.2` -> Storno/Update/Anlage; |
 |Encounter.class	|Kontaktklasse||
-|Encounter.period.start|	Fall.Einrichtungskontakt.Beginndatum|
-|Encounter.period.end|	Fall.Einrichtungskontakt.Enddatum|
+|Encounter.period.start|	Fall.Einrichtungskontakt.Beginndatum|`PV1.44.1` Aufnahmezeitpunkt; `ZBE.2.1` Bewegunsbeginn|
+|Encounter.period.end|	Fall.Einrichtungskontakt.Enddatum| `PV1.45.1` -> Enlassungszeitpunkt; `ZBE.3.1` Ende der Bewegung
 |Encounter.serviceType	|Fachabteilung(-disziplin)||
 |Encounter.reasonCode|	Fall.Einrichtungskontakt.Aufnahmegrund|
 |Encounter.extension:Aufnahmegrund	|Aufnahmegrund||
