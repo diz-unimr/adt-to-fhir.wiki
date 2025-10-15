@@ -1,7 +1,7 @@
 |FHIR property|Mapping Inhalt|HL7v2 Quelle|
 |---|---|---|
 |Encounter.type|	Kontakt-Ebene / Kontaktart||
-|Encounter.status	|Status des Falls||
+|Encounter.status	|Status des Falls - Inhalt hängt von Kontakteben ab| Relevante Felder Enlassungszeitpunkt `PV1.45.1`; `MSH.9.2` -> Storno/Update/Anlage; |
 |Encounter.class	|Kontaktklasse||
 |Encounter.period.start|	Fall.Einrichtungskontakt.Beginndatum|
 |Encounter.period.end|	Fall.Einrichtungskontakt.Enddatum|
