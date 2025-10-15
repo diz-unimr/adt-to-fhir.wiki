@@ -8,7 +8,7 @@
 |Encounter.serviceType	|Fachabteilung(-disziplin)||
 |Encounter.reasonCode|	Fall.Einrichtungskontakt.Aufnahmegrund|
 |Encounter.extension:Aufnahmegrund	|Aufnahmegrund||
-|Encounter.hospitalization.dischargeDisposition|	Fall.Einrichtungskontakt.Entlassungsgrund|PV1.36.1 (1. & 2. Stelle) + PV1.41.1 (3. Stelle)|
+|Encounter.hospitalization.dischargeDisposition|	Fall.Einrichtungskontakt.Entlassungsgrund beachte hier auch zugehörige Extension|PV1.36.1 (1. & 2. Stelle) + PV1.41.1 (3. Stelle)|
 |Encounter.diagnosis.condition	|Referenz auf Diagnose||
 |Encounter.diagnosis.use.coding|Diagnose(-sub)typ||
 |Encounter.hospitalization.admitSource	|Fall.Einrichtungskontakt.Aufnahmeanlass||
