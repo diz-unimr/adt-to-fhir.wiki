@@ -12,8 +12,8 @@
 |Encounter.diagnosis.condition	|Referenz auf Diagnose||
 |Encounter.diagnosis.use.coding|Diagnose(-sub)typ||
 |Encounter.hospitalization.admitSource	|Fall.Einrichtungskontakt.Aufnahmeanlass||
-|Encounter.location	|Kontaktort||	
-|Encounter.location.physicalType	|Kontaktort Art||
+|Encounter.location	|Kontaktort - Mapping Logik|`PV1.3.1`-> Station;`PV1.3.2`-> Raum; `PV1.3.3`-> Bett;  `PV1-3.4` -> Intitut/Chefarzt/Fachabteilung/Funktionsstelle; `PV1-3.5`-> Institut/Chefarzt/Betriebsstätte; `PV1-3.7`->Gebäude|	
+|Encounter.location.physicalType	|Kontaktort Art| jeweils `PV1.3.1`-> Station;`PV1.3.2`-> Raum; `PV1.3.3`-> Bett;|
 |Encounter.subject	|Referenz Patient||
 |Encounter.identifier|Aufnahmenummer und Indentifikator||
 |Encounter.serviceProvider| Verantwortliche Orgnisationseinheit
