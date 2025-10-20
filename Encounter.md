@@ -14,6 +14,6 @@
 |Encounter.hospitalization.admitSource	|Fall.Einrichtungskontakt.Aufnahmeanlass|`PV1-4` Aufnahmeart Bsp: `R^^HL7~01^Normalfall^301`|
 |Encounter.location	|Kontaktort - Mapping Logik|`PV1-3.1`-> Station;`PV1-3.2`-> Raum; `PV1-3.3`-> Bett;  `PV1-3.4` -> Institut/Chefarzt/Fachabteilung/Funktionsstelle; `PV1-3.5`-> Institut/Chefarzt/Betriebsstätte;  `PV1-3.6`-> Kostenstelle; Bsp: *ST1^R1^B2^INN^138289^932411*|	
 |Encounter.location.physicalType	|Kontaktort Art| jeweils `PV1-3.1`-> Station;`PV1-3.2`-> Raum; `PV1-3.3`-> Bett;|
-|Encounter.subject	|Referenz Patient||
+|Encounter.subject	|Referenz Patient|PID-2.1|
 |Encounter.identifier|Aufnahmenummer und Indentifikator|PV1-19.1|
 |Encounter.serviceProvider| Verantwortliche Orgnisationseinheit|`PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer
