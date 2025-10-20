@@ -9,7 +9,7 @@ Fehlerquellen hingewiesen werden.
 
 Wir mappen derzeit folgende Hierarchie
 
-# Encounter [Fall](./Encounter.md)
+# Encounter [Fall](https://github.com/diz-unimr/adt-to-fhir/wiki/Encounter)
 ## Einrichtungskontakt
 Anlage bei Aufnahme des Patienten 
 1. Referenz auf Organisation Krankenhaus
