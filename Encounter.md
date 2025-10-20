@@ -31,13 +31,37 @@ Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskon
 | Encounter.serviceProvider                      | Verantwortliche Organisationseinheit                                              | `PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer                                                                                                                                                                |
 
 # Logik
-TODO
-## Einrichtungskontakt
-TODO
-## Abteilungskontakt
-TODO
-## Versorgungsstellenkontakt
-TODO
+
+# Identifier und Referenzierung
+
+## Encounter
+
+Damit alle Ebenen angelegt, aktualisiert und storniert werden können, benötigen wir eindeutige Identifier auf allen
+Ebenen.
+Grundlage für die Identifier sind ZBE-1 Bewegungs-ID aus `ZBE-Segmenten`, diese erhalten im `use`-Attribut den Wert
+`usual`.
+
+Zusätzlich erhält jede Fallinstanz die Fallnummer als `official` Identifier, darüber lassen sich alle
+Encounter-Ressourcen auf
+einmal identifizieren.
+
+| HL7-Feld | Beschreibung                                                            |
+|----------|-------------------------------------------------------------------------|
+| ZBE-1    | Eindeutige interne Nummer der Bewegung                                  |
+| ZBE-2    | Zeitpunkt des Bewegungsbeginns                                          |
+| ZBE-3    | Zeitpunkt des Bewegungsendes                                            |    
+| ZBE-4    | Verarbeitungskennzeichen Erlaubte Werte sind INSERT, UPDATE und DELETE. |
+
+**Einrichtungskontakt:** 
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
+
+**Abteilungskontakt:** 
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`  
+2. Referenz auf Einrichtungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
+
+**Versorgungsstellenkontakt:** 
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-caresite-id/{ZBE-1}`
+2. Referenz auf Abteilungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
 
 # Diagnose Mapping
 
@@ -61,7 +85,7 @@ HL7 Nachrichten liefert in diesem Kontext immer einen vollständigen Datensatz.
 **Regel für encounter.diagnosis.use:** Die Hauptdiagnose wird hier als Chief Complaint (CC) kodiert, während die
 Nebendiagnose als Comorbidity (CM) kodiert werden kann (siehe
 auch [DiagnosisRole](https://simplifier.net/packages/hl7.fhir.r4.core/4.0.1/files/2999012)). Ausnahme sind
-Aufnahme- (AD) und Entlassdiagnosen (DD) dazu muss zusätzlich Feld DG1-6.1 geprüft werden.
+Aufnahme- (AD) und Entlassungsdiagnosen (DD) dazu muss zusätzlich Feld DG1-6.1 geprüft werden.
 
 | Diagnosetyp im HL7 Strom | Bedeutung                         | FHIR CODE Diagnosis-role (*local code*) |
 |--------------------------|-----------------------------------|-----------------------------------------|
