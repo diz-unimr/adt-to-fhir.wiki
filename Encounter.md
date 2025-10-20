@@ -2,6 +2,12 @@
 
 Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskontakt, Versorgungsstellenkontakt
 
+## Wann ignorieren wir Nachrichten
+
+1. Fallnummer fehlt - es kommt vor, dass es noch keine Fallnummer gibt (z.b. Geplante Aufnahmen).
+2. Zielperson ist eine Begleitperson `PV1-2 == H`
+3. PID fehlt `PID-2` ist leer
+
 ## Hl7 v2 Felder
 
 | FHIR property                                  | Mapping Inhalt                                                                    | HL7v2 Quelle                                                                                                                                                                                                                       |
@@ -43,6 +49,39 @@ HL7 Nachrichten liefert in diesem Kontext immer einen vollständigen Datensatz.
 | 16.23    | Kürzel der diagnostizierenden Fachabteilung                     | *hier nicht relevant* **TBD: Referenz im Abteilungskontakt anreichern für bessere Nachverfolgung**                                                                               |
 | 20.1     | Diagnose-ID dient zur Identifizierung der Diagnose im BAR-Strom | Referenz auf Condition.identifier.value <br> Referenz Format:  `Condition?identifier=https://fhir.diz.uni-marburg.de/sid/condition-id\|<DG1-20.1>-<DG1-15.1>`  beachte Anmerkung |
 
+**Regel für encounter.diagnosis.use:** Die Hauptdiagnose wird hier als Chief Complaint (CC) kodiert, während die
+Nebendiagnose als Comorbidity (CM) kodiert werden kann (siehe
+auch [DiagnosisRole](https://simplifier.net/packages/hl7.fhir.r4.core/4.0.1/files/2999012)). Ausnahme sind
+Aufnahme- (AD) und Entlassdiagnosen (DD) dazu muss zusätzlich Feld DG1-6.1 geprüft werden.
+
+| Diagnosetyp im HL7 Strom | Bedeutung                         | FHIR CODE Diagosis-role (*local code*) |
+|--------------------------|-----------------------------------|----------------------------------------|
+| AD                       | Aufnahmediagnose                  | AD                                     |
+| ED                       | Einweisungsdiagnose               | *ED*                                   |
+| BD                       | Behandlungsdiagnose               | CC                                     |
+| PO                       | Postoperative Diagnose            | post-op                                |
+| DD                       | DRG Diagnose                      | *DRG*                                  |
+| AR                       | Abrechnungsdiagnose               | billing                                |
+| PR                       | Präoperative Diagnose             | pre-op                                 |
+| EL                       | Entlassdiagnose                   | DD                                     |
+| ---                      | ---                               |                                        |
+| FA                       | Fachabteilungs-Aufnahmediagnose   | *FA*                                   |
+| FB                       | Fachabteilungs-Behandlungsdiagnos | *FB*                                   |
+| FE                       | Fachrichtungsentlassdiagnose      | *FE*                                   |
+| ---                      | ---                               | ---                                    |
+| Aufn.                    | siehe AD                          | siehe AD                               |
+| Einw.                    | siehe ED                          | siehe ED                               |
+| Beh.                     | siehe BD                          | siehe BD                               |
+| Entl.                    | siehe EL                          | siehe EL                               |
+| FA Au                    | siehe FA                          | siehe FA                               |
+| FA Be                    | siehe FB                          | siehe FB                               |
+| FA En                    | siehe FE                          | siehe FE                               |
+| Post                     | siehe PO                          | siehe PO                               |
+| Präop                    | siehe PR                          | siehe PR                               |
+| Asco                     | ASCO-Diagnose                     | *AS*                                   |
+| DRG                      | sieh DD                           | siehe DD                               |
+| Abr                      | sieh AR                           | siehe AR                               |
+
 ## Hinweise
 
 1. **Referenz Diagnose** Priorität wird im ADT Strom als `1` übermittelt, wenn sie sie nur aus einem Code besteht. Im
@@ -53,4 +92,5 @@ HL7 Nachrichten liefert in diesem Kontext immer einen vollständigen Datensatz.
        aktuellen Profil noch nicht final.
     2. Diagnosesubtyp System `http://fhir.de/ValueSet/Diagnosesubtyp` - hier muss das Profil beachtet werden. Thema ist
        im aktuellen Profil noch nicht final.
-
+3. In einigen HL7 Nachrichten sind die Werte für Diagnosetyp unterschiedlich benannt, daher muss der Mapper bei
+   Varianten unterstützen  
