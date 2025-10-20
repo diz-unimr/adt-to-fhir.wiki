@@ -2,11 +2,16 @@
 
 Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskontakt, Versorgungsstellenkontakt
 
+## Hinweis FHIR Store
+Wir nutzen *Conditional Create* in unserer Logik. 
+Bei einer Neuverarbeitung der Rohdaten müssen alte Ressourcen zuvor gelöscht werden.   
+
 ## Wann ignorieren wir Nachrichten
 
 1. Fallnummer fehlt - es kommt vor, dass es noch keine Fallnummer gibt (z.b. Geplante Aufnahmen).
 2. Zielperson ist eine Begleitperson `PV1-2 == H`
 3. PID fehlt `PID-2` ist leer
+4. Nachricht beschreibt Abwesenheit `MSH.9.2` hat `A21` (Beginn) oder `A22` (Ende)
 
 ## Hl7 v2 Felder
 
@@ -32,6 +37,54 @@ Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskon
 
 # Logik
 
+Manche Nachrichtenarten des ADT Stroms enthalten weniger Informationen als andere.
+Falls man FHIR Ressourcen immer per Update-As-Create aus den ADT-Nachrichten erzeugt können Datenverluste durch
+Überschreiben Inhalten entstehen. Um Datenverluste zu verhindern, sind in wenigen Fällen Patches von Ressourcen
+notwendig.
+
+Bei genauer Betrachtung zeigt sich, dass das der Einsatz von Patches in den meisten Fällen unnötig ist.
+
+## Patches Fallen in folgenden Fällen weg
+
+Update-As-Create
+
+1. A01 (alles vorhanden)
+2. A04 (alles vorhanden)
+3. A05 (Voraufnahme hat noch keine Diagnosen)
+4. A06 (alles vorhanden)
+5. A07 (alles vorhanden)
+6. A08 (alles vorhanden)
+7. A11 Storno eines Einrichtungskontakts oder eines Versorgungsstellenkontakts - Inhalt von Einzelfeldern ist hier
+   irrelevant
+8. A12 Storno einer Verlegung - Löschung eines Abteilungskontaktes - Inhalt von Einzelfeldern ist hier irrelevant
+9. A13 (alles vorhanden)
+10. A14 geplante Aufnahme - Diagnosen sind hier noch nicht bekannt. IN-Segmente in der Regel vorhanden
+11. A28 Anlage einer Person - Nur Person
+12. A29 Storno einer Person -> Löschung Inhalt von Einzelfeldern ist hier irrelevant
+
+### A02 Verlegung
+
+Hier fehlen IN und DG1 Segmente.
+
+*Primärer Output:* Neuer Abteilugnskontakt
+
+*Sekundär:*  Patient & Einrichtungskontakt
+
+Lösung:
+
+* Primärer: Ressource werden mit Request `Update As Create` erstellt.
+* Sekundäre: Ressource werden mit Request `Conditional Create` erstellt.
+    * Sie werden angelegt, falls sie fehlen aber überschreiben keine Daten.
+    * Eine Nachricht vom Typ Verlegung sollte keine anderen Änderungen enthalten, da in der Praxis ihr immer eine A08 (
+      Update) vorangeht, die den alten Aufenthalt beendet.
+
+### A03 Entlassung
+
+Fall-Info ist vollständig. Es fehlen IN Segmente.
+Daher wird bei dieser Nachricht der Patient nur mit `Conditional Create` generiert. Update der Patientendaten ist hier
+nicht vorgesehen.
+Sollte der Patient verändert werden, so wird eine `A08` nachträglich geschickt.
+
 # Identifier und Referenzierung
 
 ## Encounter
@@ -52,14 +105,17 @@ einmal identifizieren.
 | ZBE-3    | Zeitpunkt des Bewegungsendes                                            |    
 | ZBE-4    | Verarbeitungskennzeichen Erlaubte Werte sind INSERT, UPDATE und DELETE. |
 
-**Einrichtungskontakt:** 
+**Einrichtungskontakt:**
+
 1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
 
-**Abteilungskontakt:** 
-1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`  
+**Abteilungskontakt:**
+
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
 2. Referenz auf Einrichtungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
 
-**Versorgungsstellenkontakt:** 
+**Versorgungsstellenkontakt:**
+
 1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-caresite-id/{ZBE-1}`
 2. Referenz auf Abteilungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
 
