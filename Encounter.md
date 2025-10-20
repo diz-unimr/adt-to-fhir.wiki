@@ -1,5 +1,7 @@
-# Allgemeine Hl7 v2 Zuordnung
+# Allgemeines
+Wir bilden Fallinformationen auf 3 Ebenen ab. Einrichtungskontakt, Abteilungskontakt, Versorgungstellenkontakt
 
+## Hl7 v2 Felder
 |FHIR property|Mapping Inhalt|HL7v2 Quelle|
 |---|---|---|
 |Encounter.type|	Kontakt-Ebene / Kontaktart|`PV1-2.1` Patient class und `MSH.9.2` Nachrichtentyp|
@@ -20,10 +22,11 @@
 |Encounter.identifier|Aufnahmenummer und Indentifikator|PV1-19.1|
 |Encounter.serviceProvider| Verantwortliche Orgnisationseinheit|`PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer
 
-## Diagnose Mapping
+# Diagnose Mapping
 Alle Diagnosen sind grundsätzlich am Encounter Level 1 *Einrichtungskontakt* zu referenzieren und aktuell zu halten. 
 HL7 Nachrichten liefert in diesm Kontext immer einen vollständigen Datensatz.
 
+## Hl7 v2 Felder
 | DG1-Feld | Bedeutung | Encounter-Mapping |
 | --- | --- | --- |
 |1| DG Segmentnummer der HL7 Nachricht|  encounter.diagnosis.rank |
@@ -36,7 +39,7 @@ HL7 Nachrichten liefert in diesm Kontext immer einen vollständigen Datensatz.
 |16.23| Kürzel der diagnostizierenden Fachabteilung| *hier nicht relevant* **TBD: Referenz im Abteilungskontakt anreichern für bessere Nachverfolgung**|
 |20.1| Diagnose-ID dient zur Identifizierung der Diagnose im BAR-Strom|Referenz auf Condition.identifier.value <br> Referenz Format:  `Condition?identifier=https://fhir.diz.uni-marburg.de/sid/condition-id\|<DG1-20.1>-<DG1-15.1>`  beachte Anmerkung|
 
-**Beachte:** 
+## Hinweise
 1. **Referenz Diagnose** Priorität wird im ADT Strom als `1` übermittelt, wenn sie sie nur aus einem Code besteht. Im BAR Strom wird der erste Code allerdings immer mit `1.1` angegeben. Hier müssen wir auf das führende System BAR harmonisieren! Falls also Priorität als Ganzzahl übermittelt wird muss sie um `0.1` erhöht werden.
 2. Diagnose(-sub)typ relvant sind hier `DG1-6.1` & `DG1-15.1`
    1. Diagnosetyp  System `http://fhir.de/ValueSet/DiagnoseTyp` - hier muss das Profil beachtet werden. Thema ist im aktuellen Profil noch nicht final.
