@@ -51,16 +51,14 @@ Update-As-Create
 1. A01 (alles vorhanden)
 2. A04 (alles vorhanden)
 3. A05 (Voraufnahme hat noch keine Diagnosen)
-4. A06 (alles vorhanden)
-5. A07 (alles vorhanden)
-6. A08 (alles vorhanden)
-7. A11 Storno eines Einrichtungskontakts oder eines Versorgungsstellenkontakts - Inhalt von Einzelfeldern ist hier
+4. A08 (alles vorhanden)
+5. A11 Storno eines Einrichtungskontakts oder eines Versorgungsstellenkontakts - Inhalt von Einzelfeldern ist hier
    irrelevant
-8. A12 Storno einer Verlegung - Löschung eines Abteilungskontaktes - Inhalt von Einzelfeldern ist hier irrelevant
-9. A13 (alles vorhanden)
-10. A14 geplante Aufnahme - Diagnosen sind hier noch nicht bekannt. IN-Segmente in der Regel vorhanden
-11. A28 Anlage einer Person - Nur Person
-12. A29 Storno einer Person -> Löschung Inhalt von Einzelfeldern ist hier irrelevant
+6. A12 Storno einer Verlegung - Löschung eines Abteilungskontaktes - Inhalt von Einzelfeldern ist hier irrelevant
+7. A13 (alles vorhanden)
+8. A14 geplante Aufnahme - Diagnosen sind hier noch nicht bekannt. IN-Segmente in der Regel vorhanden
+9. A28 Anlage einer Person - Nur Person
+10. A29 Storno einer Person -> Löschung Inhalt von Einzelfeldern ist hier irrelevant
 
 ### A02 Verlegung
 
@@ -84,6 +82,25 @@ Fall-Info ist vollständig. Es fehlen IN Segmente.
 Daher wird bei dieser Nachricht der Patient nur mit `Conditional Create` generiert. Update der Patientendaten ist hier
 nicht vorgesehen.
 Sollte der Patient verändert werden, so wird eine `A08` nachträglich geschickt.
+
+### A06 & A07  Fallstatuswechsel
+`A06` beschreibt den Wechsel von X zu *stationär*.
+
+`A07` beschreibt den Wechsel von *stationär* zu X.
+
+
+Alle Daten sind vorhanden, trotzdem muss bei diesen Nachrichten differenziert vorgegangen werden.
+
+**TODO:** Validiere mit Fachpersonal: Korrektur ist es nur bei *ambulant* <---> *stationär*, sonst ist es ein *Wechsel*.
+
+Bei einem Wechsel muss der Einrichtungskontakt im Feld `encounter.class` unverändert verbleiben! Diese Nachrichten-Arten bilden die Prozesse der vor- und nachstationären Patientenversorgung ab.
+Der Wechsel auf Stationär ist ein reguläres `Update As Create` da ein vorstationärer Fall eigentlich ein stationärer Fall in der Vorbereitung ist.
+
+Die anderen Varianten sollen den Einrichtungskontakt unverändert lassen bzw. diesen nur dann anlegen, fall er fehlt. 
+Lediglich einen neuen Abteilungskontakt und Versorgungsstellenkontakt mit der entsprechenden Klasse anlegen.
+
+**TODO Beispieldaten hinzufügen**
+
 
 # Identifier und Referenzierung
 
