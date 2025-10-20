@@ -1,7 +1,9 @@
-# Allgemeines
-Wir bilden Fallinformationen auf 3 Ebenen ab. Einrichtungskontakt, Abteilungskontakt, Versorgungsstellenkontakt
+# Allgemeines zum Fall
+
+Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskontakt, Versorgungsstellenkontakt
 
 ## Hl7 v2 Felder
+
 | FHIR property                                  | Mapping Inhalt                                                                    | HL7v2 Quelle                                                                                                                                                                                                                       |
 |------------------------------------------------|-----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Encounter.type                                 | 	Kontakt-Ebene / Kontaktart                                                       | `PV1-2.1` Patient class und `MSH.9.2` Nachrichtentyp                                                                                                                                                                               |
@@ -9,7 +11,7 @@ Wir bilden Fallinformationen auf 3 Ebenen ab. Einrichtungskontakt, Abteilungskon
 | Encounter.class	                               | Kontaktklasse                                                                     | `PV1-2.1` Patient class                                                                                                                                                                                                            |
 | Encounter.period.start                         | 	Fall.Einrichtungskontakt.Beginndatum                                             | `PV1-44.1` Aufnahmezeitpunkt; `ZBE-2.1` Bewegunsbeginn                                                                                                                                                                             |
 | Encounter.period.end                           | 	Fall.Einrichtungskontakt.Enddatum                                                | `PV1-45.1` -> Enlassungszeitpunkt; `ZBE-3.1` Ende der Bewegung                                                                                                                                                                     |
-| Encounter.serviceType	                         | Fachabteilung(-disziplin) nur Abteilungskontak und Versorgungstellenkontakt       | Falls vorhanden bevorzugt `PV1.39.1` nutzen. Sonst muss über Fachabteilungskürzel oder Kostenstelle `PV1-3.X` abgeleitet werden.                                                                                                   |
+| Encounter.serviceType	                         | Fachabteilung(-disziplin) nur Abteilungskontakt und Versorgungsstellenkontakt     | Falls vorhanden bevorzugt `PV1.39.1` nutzen. Sonst muss über Fachabteilungskürzel oder Kostenstelle `PV1-3.X` abgeleitet werden.                                                                                                   |
 | Encounter.reasonCode                           | 	Fall.Einrichtungskontakt.Aufnahmegrund                                           | `PV2-3.1` Bst.: `01^KH-Behandlung,(Schlüssel 1 GSG) vollstat.^301`                                                                                                                                                                 |
 | Encounter.extension:Aufnahmegrund	             | Aufnahmegrund                                                                     |                                                                                                                                                                                                                                    |
 | Encounter.hospitalization.dischargeDisposition | 	Fall.Einrichtungskontakt.Entlassungsgrund beachte hier auch zugehörige Extension | `PV1-36.1` (1. & 2. Stelle) + `PV1-41.1` (3. Stelle)                                                                                                                                                                               |
@@ -23,10 +25,12 @@ Wir bilden Fallinformationen auf 3 Ebenen ab. Einrichtungskontakt, Abteilungskon
 | Encounter.serviceProvider                      | Verantwortliche Organisationseinheit                                              | `PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer                                                                                                                                                                |
 
 # Diagnose Mapping
-Alle Diagnosen sind grundsätzlich am Encounter Level 1 *Einrichtungskontakt* zu referenzieren und aktuell zu halten. 
+
+Alle Diagnosen sind grundsätzlich am Encounter Level 1 *Einrichtungskontakt* zu referenzieren und aktuell zu halten.
 HL7 Nachrichten liefert in diesem Kontext immer einen vollständigen Datensatz.
 
 ## Hl7 v2 Felder
+
 | DG1-Feld | Bedeutung                                                       | Encounter-Mapping                                                                                                                                                                |
 |----------|-----------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1        | DG Segmentnummer der HL7 Nachricht                              | encounter.diagnosis.rank                                                                                                                                                         |
@@ -40,8 +44,13 @@ HL7 Nachrichten liefert in diesem Kontext immer einen vollständigen Datensatz.
 | 20.1     | Diagnose-ID dient zur Identifizierung der Diagnose im BAR-Strom | Referenz auf Condition.identifier.value <br> Referenz Format:  `Condition?identifier=https://fhir.diz.uni-marburg.de/sid/condition-id\|<DG1-20.1>-<DG1-15.1>`  beachte Anmerkung |
 
 ## Hinweise
-1. **Referenz Diagnose** Priorität wird im ADT Strom als `1` übermittelt, wenn sie sie nur aus einem Code besteht. Im BAR Strom wird der erste Code allerdings immer mit `1.1` angegeben. Hier müssen wir auf das führende System BAR harmonisieren! Falls also Priorität als Ganzzahl übermittelt wird muss sie um `0.1` erhöht werden.
+
+1. **Referenz Diagnose** Priorität wird im ADT Strom als `1` übermittelt, wenn sie sie nur aus einem Code besteht. Im
+   BAR Strom wird der erste Code allerdings immer mit `1.1` angegeben. Hier müssen wir auf das führende System BAR
+   harmonisieren! Falls also Priorität als Ganzzahl übermittelt wird muss sie um `0.1` erhöht werden.
 2. Diagnose(-sub)typ relevant sind hier `DG1-6.1` & `DG1-15.1`
-   1. Diagnosetyp  System `http://fhir.de/ValueSet/DiagnoseTyp` - hier muss das Profil beachtet werden. Thema ist im aktuellen Profil noch nicht final.
-   2. Diagnosesubtyp System `http://fhir.de/ValueSet/Diagnosesubtyp` - hier muss das Profil beachtet werden. Thema ist im aktuellen Profil noch nicht final.
+    1. Diagnosetyp System `http://fhir.de/ValueSet/DiagnoseTyp` - hier muss das Profil beachtet werden. Thema ist im
+       aktuellen Profil noch nicht final.
+    2. Diagnosesubtyp System `http://fhir.de/ValueSet/Diagnosesubtyp` - hier muss das Profil beachtet werden. Thema ist
+       im aktuellen Profil noch nicht final.
 
