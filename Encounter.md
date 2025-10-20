@@ -30,13 +30,13 @@ Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskon
 | Encounter.identifier                           | Aufnahmenummer und Identifikator                                                  | PV1-19.1                                                                                                                                                                                                                           |
 | Encounter.serviceProvider                      | Verantwortliche Organisationseinheit                                              | `PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer                                                                                                                                                                |
 
-## Logik
+# Logik
 TODO
-### Einrichtungskontakt
+## Einrichtungskontakt
 TODO
-### Abteilungskontakt
+## Abteilungskontakt
 TODO
-### Versorgungsstellenkontakt
+## Versorgungsstellenkontakt
 TODO
 
 # Diagnose Mapping
