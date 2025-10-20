@@ -5,7 +5,7 @@
 |Encounter.class	|Kontaktklasse|`PV1-2.1` Patient class|
 |Encounter.period.start|	Fall.Einrichtungskontakt.Beginndatum|`PV1-44.1` Aufnahmezeitpunkt; `ZBE-2.1` Bewegunsbeginn|
 |Encounter.period.end|	Fall.Einrichtungskontakt.Enddatum| `PV1-45.1` -> Enlassungszeitpunkt; `ZBE-3.1` Ende der Bewegung
-|Encounter.serviceType	|Fachabteilung(-disziplin)||
+|Encounter.serviceType	|Fachabteilung(-disziplin) nur Abnteilungskoantk und Versorgungstellenkontakt|Falls vorhanden bevorzugt `PV1.39.1` nutzen. Sonst muss über Fachabteilungskürzel oder Kostenstelle `PV1-3.X` abgeleitet werden. |
 |Encounter.reasonCode|	Fall.Einrichtungskontakt.Aufnahmegrund|`PV2-3.1` Bst.: `01^KH-Behandlung,(Schlüssel 1 GSG) vollstat.^301`|
 |Encounter.extension:Aufnahmegrund	|Aufnahmegrund||
 |Encounter.hospitalization.dischargeDisposition|	Fall.Einrichtungskontakt.Entlassungsgrund beachte hier auch zugehörige Extension|`PV1-36.1` (1. & 2. Stelle) + `PV1-41.1` (3. Stelle)|
