@@ -54,33 +54,33 @@ Nebendiagnose als Comorbidity (CM) kodiert werden kann (siehe
 auch [DiagnosisRole](https://simplifier.net/packages/hl7.fhir.r4.core/4.0.1/files/2999012)). Ausnahme sind
 Aufnahme- (AD) und Entlassdiagnosen (DD) dazu muss zusätzlich Feld DG1-6.1 geprüft werden.
 
-| Diagnosetyp im HL7 Strom | Bedeutung                         | FHIR CODE Diagosis-role (*local code*) |
-|--------------------------|-----------------------------------|----------------------------------------|
-| AD                       | Aufnahmediagnose                  | AD                                     |
-| ED                       | Einweisungsdiagnose               | *ED*                                   |
-| BD                       | Behandlungsdiagnose               | CC                                     |
-| PO                       | Postoperative Diagnose            | post-op                                |
-| DD                       | DRG Diagnose                      | *DRG*                                  |
-| AR                       | Abrechnungsdiagnose               | billing                                |
-| PR                       | Präoperative Diagnose             | pre-op                                 |
-| EL                       | Entlassdiagnose                   | DD                                     |
-| ---                      | ---                               |                                        |
-| FA                       | Fachabteilungs-Aufnahmediagnose   | *FA*                                   |
-| FB                       | Fachabteilungs-Behandlungsdiagnos | *FB*                                   |
-| FE                       | Fachrichtungsentlassdiagnose      | *FE*                                   |
-| ---                      | ---                               | ---                                    |
-| Aufn.                    | siehe AD                          | siehe AD                               |
-| Einw.                    | siehe ED                          | siehe ED                               |
-| Beh.                     | siehe BD                          | siehe BD                               |
-| Entl.                    | siehe EL                          | siehe EL                               |
-| FA Au                    | siehe FA                          | siehe FA                               |
-| FA Be                    | siehe FB                          | siehe FB                               |
-| FA En                    | siehe FE                          | siehe FE                               |
-| Post                     | siehe PO                          | siehe PO                               |
-| Präop                    | siehe PR                          | siehe PR                               |
-| Asco                     | ASCO-Diagnose                     | *AS*                                   |
-| DRG                      | sieh DD                           | siehe DD                               |
-| Abr                      | sieh AR                           | siehe AR                               |
+| Diagnosetyp im HL7 Strom | Bedeutung                         | FHIR CODE Diagnosis-role (*local code*) |
+|--------------------------|-----------------------------------|-----------------------------------------|
+| AD                       | Aufnahmediagnose                  | AD                                      |
+| ED                       | Einweisungsdiagnose               | *ED*                                    |
+| BD                       | Behandlungsdiagnose               | CC                                      |
+| PO                       | Postoperative Diagnose            | post-op                                 |
+| DD                       | DRG Diagnose                      | *DRG*                                   |
+| AR                       | Abrechnungsdiagnose               | billing                                 |
+| PR                       | Präoperative Diagnose             | pre-op                                  |
+| EL                       | Entlassungsdiagnose               | DD                                      |
+| ---                      | ---                               |                                         |
+| FA                       | Fachabteilung-Aufnahmediagnose    | *FA*                                    |
+| FB                       | Fachabteilung-Behandlungsdiagnose | *FB*                                    |
+| FE                       | Fachrichtungsentlassungsdiagnose  | *FE*                                    |
+| ---                      | ---                               | ---                                     |
+| Aufn.                    | siehe AD                          | siehe AD                                |
+| Einw.                    | siehe ED                          | siehe ED                                |
+| Beh.                     | siehe BD                          | siehe BD                                |
+| Entl.                    | siehe EL                          | siehe EL                                |
+| FA Au                    | siehe FA                          | siehe FA                                |
+| FA Be                    | siehe FB                          | siehe FB                                |
+| FA En                    | siehe FE                          | siehe FE                                |
+| Post                     | siehe PO                          | siehe PO                                |
+| Präop                    | siehe PR                          | siehe PR                                |
+| Asco                     | ASCO-Diagnose                     | *AS*                                    |
+| DRG                      | sieh DD                           | siehe DD                                |
+| Abr                      | sieh AR                           | siehe AR                                |
 
 ## Hinweise
 
