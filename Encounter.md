@@ -1,3 +1,5 @@
+# Allgemeine Hl7 v2 Zuordnung
+
 |FHIR property|Mapping Inhalt|HL7v2 Quelle|
 |---|---|---|
 |Encounter.type|	Kontakt-Ebene / Kontaktart|`PV1-2.1` Patient class und `MSH.9.2` Nachrichtentyp|
