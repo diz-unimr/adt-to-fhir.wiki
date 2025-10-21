@@ -122,6 +122,10 @@ einmal identifizieren.
 | ZBE-3    | Zeitpunkt des Bewegungsendes                                            |    
 | ZBE-4    | Verarbeitungskennzeichen Erlaubte Werte sind INSERT, UPDATE und DELETE. |
 
+** Besonderheiten ZBE-4** 
+Bei Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
+
+
 **Einrichtungskontakt:**
 
 1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
