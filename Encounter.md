@@ -3,8 +3,9 @@
 Wir bilden Fallinformationen auf 3 Ebenen ab: Einrichtungskontakt, Abteilungskontakt, Versorgungsstellenkontakt
 
 ## Hinweis FHIR Store
-Wir nutzen *Conditional Create* in unserer Logik. 
-Bei einer Neuverarbeitung der Rohdaten müssen alte Ressourcen zuvor gelöscht werden.   
+
+Wir nutzen *Conditional Create* in unserer Logik.
+Bei einer Neuverarbeitung der Rohdaten müssen alte Ressourcen zuvor gelöscht werden.
 
 ## Wann ignorieren wir Nachrichten
 
@@ -43,6 +44,50 @@ Falls man FHIR Ressourcen immer per Update-As-Create aus den ADT-Nachrichten erz
 notwendig.
 
 Bei genauer Betrachtung zeigt sich, dass das der Einsatz von Patches in den meisten Fällen unnötig ist.
+
+Zusätzlich zu den Nachrichten Typen *A01*-*A53* ist das ZBE Segment essenziell für die korrekte Interpretation der
+Inhalte.
+
+| HL7-Feld | Beschreibung                                                            |
+|----------|-------------------------------------------------------------------------|
+| ZBE-1    | Eindeutige interne Nummer der Bewegung                                  |
+| ZBE-2    | Zeitpunkt des Bewegungsbeginns                                          |
+| ZBE-3    | Zeitpunkt des Bewegungsendes                                            |    
+| ZBE-4    | Verarbeitungskennzeichen Erlaubte Werte sind INSERT, UPDATE und DELETE. |
+
+* `INSERT` Wert im `ZBE-4` interpretieren wir als erstmalige Anlage eines Datensatzes mit der zugehörigen
+  Bewegungskennung.
+* `UPDATE` Wert im `ZBE-4` interpretieren wir als Änderung eines Datensatzes mit der zugehörigen Bewegungskennung.
+* `DELETE` Wert im `ZBE-4` interpretieren wir als Löschung oder Stornierung eines Datensatzes mit der zugehörigen
+  Bewegungskennung.
+
+**Besonderheiten ZBE-4**
+Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein
+Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
+
+## Unsupported Operations
+
+Einige Nachrichtentypen dürfen mit bestimmten `ZBE-4` nicht übertragen werden, sollten diese doch auftauchen, so ist es
+ein Fehler oder ein Hinweis auf eine *BREAKING CHANGE* der Schnittstellenspezifikation und sollte zum Abbruch der
+Verarbeitung führen.
+Die ungültigen Kombinationen lassen sich dadurch erklären, dass die entsprechende Verarbeitung durch einen anderen
+Nachrichtentyp realisiert wird. Beispielsweise wird die Aufnahme `A01` über `A12` storniert.
+
+**Folgende Kombinationen sind ungültig:**
+
+| HL7 Nachrichtentyp | ZBE Verarbeitungskennzeichen |
+|--------------------|------------------------------|
+| A01                | DELETE                       |
+| A03                | DELETE                       |
+| A04                | DELETE                       |
+| A05                | DELETE                       |
+| A06                | DELETE                       |
+| A07                | DELETE                       |
+| A08                | DELETE                       |
+| A14                | DELETE                       |
+| A14                | UPDATE                       |
+| A27                | INSERT                       |
+| A27                | UPDATE                       |
 
 ## Patches Fallen in folgenden Fällen weg
 
@@ -84,23 +129,24 @@ nicht vorgesehen.
 Sollte der Patient verändert werden, so wird eine `A08` nachträglich geschickt.
 
 ### A06 & A07  Fallstatuswechsel
+
 `A06` beschreibt den Wechsel von X zu *stationär*.
 
 `A07` beschreibt den Wechsel von *stationär* zu X.
-
 
 Alle Daten sind vorhanden, trotzdem muss bei diesen Nachrichten differenziert vorgegangen werden.
 
 **TODO:** Validiere mit Fachpersonal: Korrektur ist es nur bei *ambulant* <---> *stationär*, sonst ist es ein *Wechsel*.
 
-Bei einem Wechsel muss der Einrichtungskontakt im Feld `encounter.class` unverändert verbleiben! Diese Nachrichten-Arten bilden die Prozesse der vor- und nachstationären Patientenversorgung ab.
-Der Wechsel auf Stationär ist ein reguläres `Update As Create` da ein vorstationärer Fall eigentlich ein stationärer Fall in der Vorbereitung ist.
+Bei einem Wechsel muss der Einrichtungskontakt im Feld `encounter.class` unverändert verbleiben! Diese Nachrichten-Arten
+bilden die Prozesse der vor- und nachstationären Patientenversorgung ab.
+Der Wechsel auf Stationär ist ein reguläres `Update As Create` da ein vorstationärer Fall eigentlich ein stationärer
+Fall in der Vorbereitung ist.
 
-Die anderen Varianten sollen den Einrichtungskontakt unverändert lassen bzw. diesen nur dann anlegen, fall er fehlt. 
+Die anderen Varianten sollen den Einrichtungskontakt unverändert lassen bzw. diesen nur dann anlegen, fall er fehlt.
 Lediglich einen neuen Abteilungskontakt und Versorgungsstellenkontakt mit der entsprechenden Klasse anlegen.
 
 **TODO Beispieldaten hinzufügen**
-
 
 # Identifier und Referenzierung
 
@@ -114,17 +160,6 @@ Grundlage für die Identifier sind ZBE-1 Bewegungs-ID aus `ZBE-Segmenten`, diese
 Zusätzlich erhält jede Fallinstanz die Fallnummer als `official` Identifier, darüber lassen sich alle
 Encounter-Ressourcen auf
 einmal identifizieren.
-
-| HL7-Feld | Beschreibung                                                            |
-|----------|-------------------------------------------------------------------------|
-| ZBE-1    | Eindeutige interne Nummer der Bewegung                                  |
-| ZBE-2    | Zeitpunkt des Bewegungsbeginns                                          |
-| ZBE-3    | Zeitpunkt des Bewegungsendes                                            |    
-| ZBE-4    | Verarbeitungskennzeichen Erlaubte Werte sind INSERT, UPDATE und DELETE. |
-
-**Besonderheiten ZBE-4** 
-Bei Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
-
 
 **Einrichtungskontakt:**
 
