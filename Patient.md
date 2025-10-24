@@ -139,6 +139,10 @@ Zu beachten:
     2. IN1.49.1 hat einen *10-stelligen* Wert
 6. Der Identifier.use ist für GVK ist 'official' aber für PKV 'secondary'
 
+## Mehrlingsgeburt Mapping
+* `PID-24` = J && `PID-25` hat Ganzzahl Wert --> Mehrlingsgeburt liegt vor
+* Wert aus PID-25 (Geburtsreihenfolge) ist in Patient.multipleBirthInteger einzusetzen
+
 ## Patienten Zusammenführung
 
 Durch eine ADT-A40 werden 2 Patienten Instanzen zusammengeführt.
@@ -163,4 +167,3 @@ Suche veralteten Patienten und setzt Verknüpfung auf neuen gültigen Patienten 
 
 * PID-2 = ab dem Zeitpunkt der A40 Nachricht gültige PID
 * MRG-1 = alte PID - Ressource bekommt Referenz zur neuen Ressource
-
