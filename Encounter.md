@@ -65,6 +65,28 @@ Inhalte.
 Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein
 Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
 
+## Einrichtungskontakt
+
+TODO: Vervollständigen
+
+1. Anlage bei  `A01` Nachricht verarbeitet wird.
+2. Update bei A08, A03
+
+## Abteilungskontakt
+
+TODO: Vervollständigen
+
+1. Anlage bei `A01` oder `A02` Nachricht verarbeitet wird.
+2. Wird Fallstatuswechsel (keine Korrektur!) mit `A07` angelegt.
+3. Update bei A08, A03
+
+## Versorgungsstellenkontakt
+
+TODO: Vervollständigen
+
+1. Anlage bei `A01`,`A02`,`A04`, `A07` Nachricht verarbeitet wird.
+2. Update bei A08, A03
+
 ## Unsupported Operations
 
 Einige Nachrichtentypen dürfen mit bestimmten `ZBE-4` nicht übertragen werden, sollten diese doch auftauchen, so ist es
@@ -130,21 +152,37 @@ Sollte der Patient verändert werden, so wird eine `A08` nachträglich geschickt
 
 ### A06 & A07  Fallstatuswechsel
 
-`A06` beschreibt den Wechsel von X zu *stationär*.
+Bei Statuswechsel/-korrekturen muss man differenziert vorgegangen.
 
-`A07` beschreibt den Wechsel von *stationär* zu X.
+Bei einem **Statuswechsel** muss der Einrichtungskontakt im Feld `encounter.class` unverändert verbleiben! Diese
+Nachrichten-Arten
+bilden die Prozesse der vor- und nachstationären Patientenversorgung ab. Bei einem Statuswechsel muss ein Update des
+Einrichtungskontakts verhindert werden!
+Die Korrektur hingegen soll den Einrichtungskontakt verändern.
 
-Alle Daten sind vorhanden, trotzdem muss bei diesen Nachrichten differenziert vorgegangen werden.
+Beim Statuswechsel soll der Einrichtungskontakt unverändert belassen bzw. dieser nur dann angelegt werden, falls er
+fehlt.
+Es werden lediglich neue Abteilungskontakte und Versorgungsstellenkontakte mit der entsprechenden Klasse anlegt.
 
-**TODO:** Validiere mit Fachpersonal: Korrektur ist es nur bei *ambulant* <---> *stationär*, sonst ist es ein *Wechsel*.
+Bei uns gibt es 2 **Fallstatuswechsel**
 
-Bei einem Wechsel muss der Einrichtungskontakt im Feld `encounter.class` unverändert verbleiben! Diese Nachrichten-Arten
-bilden die Prozesse der vor- und nachstationären Patientenversorgung ab.
-Der Wechsel auf Stationär ist ein reguläres `Update As Create` da ein vorstationärer Fall eigentlich ein stationärer
-Fall in der Vorbereitung ist.
+* vorstationär -->  stationär
+* stationär --> nachstationär
 
-Die anderen Varianten sollen den Einrichtungskontakt unverändert lassen bzw. diesen nur dann anlegen, fall er fehlt.
-Lediglich einen neuen Abteilungskontakt und Versorgungsstellenkontakt mit der entsprechenden Klasse anlegen.
+Alle anderen Fallstatusänderungen sind Korrekturen!
+
+Folgende Statusübergänge sind ungültig/nicht möglich:
+
+* vorstationär -> teilstationär
+* vorstationär -> ambulant
+* teilstationär -> ambulant
+* teilstationär -> stationär
+
+Die Operationen werden durch folgende Nachrichtentypen realisiert:
+
+* `A06` beschreibt den Wechsel von X zu *stationär*.
+
+* `A07` beschreibt den Wechsel von *stationär* zu X.
 
 **TODO Beispieldaten hinzufügen**
 
