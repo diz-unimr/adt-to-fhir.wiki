@@ -65,6 +65,15 @@ Inhalte.
 Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein
 Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
 
+## Automatisch generierte Besuchstage
+
+Für die Abrechnung muss manchmal ein Besuchstag mit einer Prozedur oder Diagnose verknüpft werden. Manchmal muss dieser
+Besuchstag speziell erzeugt werden, ins Besondere kommt dies bei Vor- und nachstationären Fällen vor. *automatischen
+Besuchstagen* fehlt die Angabe eines Ortes via `PV1-3.*` damit lässt sich keine `Location` referenzieren und eventuelle keine
+Fachabteilung ableiten, sollte der Fachabteilungsschlüssel fehlen.
+Derzeit kann aus unserer Sicht auf eine Übernahme von *automatischen Besuchstagen* in unsere Forschungsdaten verzichtet
+werden.
+
 ## Einrichtungskontakt
 
 TODO: Vervollständigen
@@ -131,7 +140,7 @@ Update-As-Create
 
 Hier fehlen IN und DG1 Segmente.
 
-*Primärer Output:* Neuer Abteilugnskontakt
+*Primärer Output:* Neuer Abteilungskontakt
 
 *Sekundär:*  Patient & Einrichtungskontakt
 
@@ -276,4 +285,14 @@ Aufnahme- (AD) und Entlassungsdiagnosen (DD) dazu muss zusätzlich Feld DG1-6.1 
     2. Diagnosesubtyp System `http://fhir.de/ValueSet/Diagnosesubtyp` - hier muss das Profil beachtet werden. Thema ist
        im aktuellen Profil noch nicht final.
 3. In einigen HL7 Nachrichten sind die Werte für Diagnosetyp unterschiedlich benannt, daher muss der Mapper bei
-   Varianten unterstützen  
+   Varianten unterstützen
+
+# Referenz auf Location
+
+Automatisch generierte Besuchstage erhalten keine Einträge, da keine Fachabteilung feststeht.
+
+Jede Fall-Ebene ab Abteilungskontakt bekommt eine zugehörige `Location` Referenz.
+
+* Abteilungskontakte -> Station
+* Versorgungsstellenkontakte -> Zimmer/Raum, Bett oder Behandlungsort (bei amb. Besuchstagen)
+
