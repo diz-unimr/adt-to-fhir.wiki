@@ -69,34 +69,44 @@ Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem ande
 
 Für die Abrechnung muss manchmal ein Besuchstag mit einer Prozedur oder Diagnose verknüpft werden. Manchmal muss dieser
 Besuchstag speziell erzeugt werden, ins Besondere kommt dies bei Vor- und nachstationären Fällen vor. *automatischen
-Besuchstagen* fehlt die Angabe eines Ortes via `PV1-3.*` damit lässt sich keine `Location` referenzieren und eventuelle keine
+Besuchstagen* fehlt die Angabe eines Ortes via `PV1-3.*` damit lässt sich keine `Location` referenzieren und eventuelle
+keine
 Fachabteilung ableiten, sollte der Fachabteilungsschlüssel fehlen.
 Derzeit kann aus unserer Sicht auf eine Übernahme von *automatischen Besuchstagen* in unsere Forschungsdaten verzichtet
 werden.
 
-## Einrichtungskontakt
+## Nachrichtentyp steuert Anlage
 
-TODO: Vervollständigen
+| ADT Typ                | Bedeutung                                             | Primär Ressource                            | Operation                                                                                                                                  | Bemerkung                                                                                                   |
+|------------------------|-------------------------------------------------------|---------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| A01                    | (teil-)stationäre Aufnahme                            | alle                                        | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient, VitalSign-Observation                                |                                                                                                             |
+| **A02**                | Verlegung                                             | Abteilungskontakt                           | **update-as-create**: Abteilungs, Versorgungsstellenkontakt, VitalSign-Observation <br><br> **conditional-create**: Einrichtungs, Patient  | IN und DG1 Segmente fehlen                                                                                  |
+| **A03**                | Entlassung                                            | alle                                        | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, VitalSign-Observatio <br><br> **conditional-create**: Patient | IN Segmente fehlen der Patient nur anlegen, wenn er fehlt.                                                  |
+| A04                    | Meldung eines Besuchs                                 | Versorgungsstellenkontakt                   | **update-as-create**: Einrichtunggs-, Versorgungsstellenkontakt, Patient, VitalSign-Observation                                            | kein Abteilungskontakt da es nur ein Besuch ist. Die zugehörige ZBE-ID wir auch nie ein Ende Datum erhalten |
+| A05                    | Voraufnahme eines Patienten                           | alle                                        | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient, VitalSign-Observation                                |                                                                                                             |
+| A06                    | Fallstatuswechsel/-korrektur zu stationär             | Einrichtungskontakt                         | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient                                                       | Siehe auch Abschnitt `A06 & A07  Fallstatuswechsel`                                                         |
+| A07                    | Fallstatuswechsel/-korrektur von stationär zu X       | Einrichtungskontakt                         | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient                                                       | Siehe auch Abschnitt `A06 & A07  Fallstatuswechsel`                                                         |
+| A08                    | Änderung Fallinformation                              | alle                                        | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient, VitalSign-Observation                                |                                                                                                             |
+| A11                    | Stornierung von A01 oder A04                          | Einrichtungs- und Versorgungsstellenkontakt | **delete** Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt                                                                           | Abteilungskontakt wird ebenfalls gelöscht, da dies bei Anlage implizit erstellt wrid.                       |
+| A12                    | Storno einer Verlegung                                | Abteilungskontakt                           | **delete** Abteilungskontakt, Versorgungsstellenkontakt <br><br> **conditional-create**: Einrichtungskontakt, Patient                      | IN, DG1 Segmente fehlen derher kein Update auf Einrichtungskontakt oder Pateint.                            |
+| A13                    | Storno einer Entlassung                               | Einrichtungskontakt                         | **update-as-create**: Einrichtungs-, Abteilungs-, Versorgungsstellenkontakt, Patient                                                       | Eigentlich nur wird nur Ende-Datum am encounter aller encounter Ebenen entfernt                             |
+| A14                    | geplante Aufnahme (ambulant, vorstationär, stationär) | Einrichtungskontakt                         | **update-as-create**: Einrichtungskontakt, Patient, VitalSign-Observation                                                                  | DG1 fehlt, da neuer Fall unkritisch. <br>*Besonderheit: Fall-Nummer in PID-4 Segment*                       |
+| A15                    | Geplante Verlegung                                    | -                                           | *ignorieren*                                                                                                                               |
+| A16                    | Geplante Entlassung                                   | -                                           | *ignorieren*                                                                                                                               |
+| A21                    | Beginn einer Abwesenheit                              | -                                           | *ignorieren*                                                                                                                               |
+| A22                    | Beendigung einer Abwesenheit                          | -                                           | *ignorieren*                                                                                                                               |
+| A27                    | Storno einer geplante Aufnahme                        | Einrichtungskontakt                         | **delete** Einrichtungskontakt                                                                                                             |
+| A28                    | Anlage einer Person                                   | Patient                                     | **update-as-create**: Patient                                                                                                              |
+| A29                    | Storno einer Person                                   | Patient                                     | **delete** Patient                                                                                                                         |
+| A31                    | Änderung von Personendaten                            | Patient                                     | **conditional-create**: Patient                                                                                                            |                                                                                                             |
+| A34                    | Zusammenführung von Personendaten                     | Patient                                     | siehe Patient                                                                                                                              |
+| A40                    | Zusammenführung von Personendaten                     | Patient                                     | siehe Patient                                                                                                                              |                                                                                                             |
+| A45                    | Änderung der Patientenzuordnung zu einem Fall         | Fehlermeldung                               | NOT-SUPPORTED & NOT-IMPLEMENTED                                                                                                            |
+| A47                    | Änderung der Patientenzuordnung zu allen Fällen       | Fehlermeldung                               | NOT-SUPPORTED & NOT-IMPLEMENTED                                                                                                            |
+| A50                    | Änderung der Fallnummer eines Falles                  | Fehlermeldung                               | NOT-SUPPORTED & NOT-IMPLEMENTED                                                                                                            |
+| hier nicht aufgelistet | -                                                     | Fehlermeldung                               | NOT-SUPPORTED & NOT-IMPLEMENTED                                                                                                            |
 
-1. Anlage bei  `A01` Nachricht verarbeitet wird.
-2. Update bei A08, A03
-
-## Abteilungskontakt
-
-TODO: Vervollständigen
-
-1. Anlage bei `A01` oder `A02` Nachricht verarbeitet wird.
-2. Wird Fallstatuswechsel (keine Korrektur!) mit `A07` angelegt.
-3. Update bei A08, A03
-
-## Versorgungsstellenkontakt
-
-TODO: Vervollständigen
-
-1. Anlage bei `A01`,`A02`,`A04`, `A07` Nachricht verarbeitet wird.
-2. Update bei A08, A03
-
-## Unsupported Operations
+### Unsupported Operations
 
 Einige Nachrichtentypen dürfen mit bestimmten `ZBE-4` nicht übertragen werden, sollten diese doch auftauchen, so ist es
 ein Fehler oder ein Hinweis auf eine *BREAKING CHANGE* der Schnittstellenspezifikation und sollte zum Abbruch der
@@ -120,22 +130,6 @@ Nachrichtentyp realisiert wird. Beispielsweise wird die Aufnahme `A01` über `A1
 | A27                | INSERT                       |
 | A27                | UPDATE                       |
 
-## Patches Fallen in folgenden Fällen weg
-
-Update-As-Create
-
-1. A01 (alles vorhanden)
-2. A04 (alles vorhanden)
-3. A05 (Voraufnahme hat noch keine Diagnosen)
-4. A08 (alles vorhanden)
-5. A11 Storno eines Einrichtungskontakts oder eines Versorgungsstellenkontakts - Inhalt von Einzelfeldern ist hier
-   irrelevant
-6. A12 Storno einer Verlegung - Löschung eines Abteilungskontaktes - Inhalt von Einzelfeldern ist hier irrelevant
-7. A13 (alles vorhanden)
-8. A14 geplante Aufnahme - Diagnosen sind hier noch nicht bekannt. IN-Segmente in der Regel vorhanden
-9. A28 Anlage einer Person - Nur Person
-10. A29 Storno einer Person -> Löschung Inhalt von Einzelfeldern ist hier irrelevant
-
 ### A02 Verlegung
 
 Hier fehlen IN und DG1 Segmente.
@@ -146,8 +140,8 @@ Hier fehlen IN und DG1 Segmente.
 
 Lösung:
 
-* Primärer: Ressource werden mit Request `Update As Create` erstellt.
-* Sekundäre: Ressource werden mit Request `Conditional Create` erstellt.
+* Primärer: Ressource werden mit Request `Update-As-Create` erstellt.
+* Sekundäre: Ressource werden mit Request `Conditional-Create` erstellt.
     * Sie werden angelegt, falls sie fehlen aber überschreiben keine Daten.
     * Eine Nachricht vom Typ Verlegung sollte keine anderen Änderungen enthalten, da in der Praxis ihr immer eine A08 (
       Update) vorangeht, die den alten Aufenthalt beendet.
@@ -155,9 +149,15 @@ Lösung:
 ### A03 Entlassung
 
 Fall-Info ist vollständig. Es fehlen IN Segmente.
-Daher wird bei dieser Nachricht der Patient nur mit `Conditional Create` generiert. Update der Patientendaten ist hier
+Daher wird bei dieser Nachricht der Patient nur mit `Conditional-Create` generiert. Update der Patientendaten ist hier
 nicht vorgesehen.
 Sollte der Patient verändert werden, so wird eine `A08` nachträglich geschickt.
+
+### A04 Meldung eines Besuchstags
+
+Die Bewegung wird systemseitig nur als *INSERT* gemeldet, aber in Gegensatz zu anderen Operationen nicht beendet.
+** WORKAROUND:** Um eine abgeschlossene Kette von Besuchen/Aufenthalten zu haben, setzen wir im
+Versorgungsstellenkontakt automatisch ein Endedatum, welches dem Beginn gleicht.
 
 ### A06 & A07  Fallstatuswechsel
 
@@ -295,4 +295,6 @@ Jede Fall-Ebene ab Abteilungskontakt bekommt eine zugehörige `Location` Referen
 
 * Abteilungskontakte -> Station
 * Versorgungsstellenkontakte -> Zimmer/Raum, Bett oder Behandlungsort (bei amb. Besuchstagen)
+
+
 
