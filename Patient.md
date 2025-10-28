@@ -195,9 +195,9 @@ Um Datenverlust zu vermeiden, sollte sich Art der Anlage einer Patientenressourc
 | A27     | ignore             | Storno                             |
 | A29     | Delete             | Löschen einer Person               |
 | A31     | Conditional-Create | IN1 und IN2 fehlen                 |
-| A34     | FHIR-PATCH         | nur PID Angaben                    |
+| A34     | FHIR-PATCH         | siehe Patienten Zusammenführung    |
 | A38     | ignore             | Storno A05                         |
-| A40     | FHIR-PATCH         | nur PID Angaben                    |
+| A40     | FHIR-PATCH         | siehe Patienten Zusammenführung    |
 | A45     | NOT-IMPLEMENTED    | Sollte nicht vorkommen  -> Fehler  |  
 | A47     | NOT-IMPLEMENTED    | Sollte nicht vorkommen  -> Fehler  |
 | A52     | ignore             | Storno Anfang Geplante Abwesenheit |
