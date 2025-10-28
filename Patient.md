@@ -117,10 +117,12 @@ aus Betriebskrankenkasse (Haupteintrag), Privatkrankenkasse (Nebeneintrag), gese
   ```
 
 **4. Selbstzahler Segmente ignorieren**
-Wenn IN1.3.1 = 'SELBST' && IN1.31 = 'P' -> `Selbstzahler`
+Falls IN1.3.1 = 'SELBST' && IN1.31 = 'P' -> `Selbstzahler`
 
-Diese Art von Segment enthält keine für uns auswertbare Information und soll ignoriert werden. das gilt auch für das
+Diese Art von Segment enthält keine für uns auswertbare Information und soll ignoriert werden. Das gilt auch für das
 zugehörige IN2 Segment.
+
+**TODO: Prüfe erneut Nutzen und Einführung einer Kennzeichnung *Selbstzahler* und *Berufsgenossenschaftsversicherung*
 
 Zu beachten:
 
@@ -140,10 +142,11 @@ Zu beachten:
 6. Der Identifier.use ist für GVK ist 'official' aber für PKV 'secondary'
 
 ## Mehrlingsgeburt
+
 * `PID-24` = J && `PID-25` hat Ganzzahl Wert --> Mehrlingsgeburt liegt vor
 * Wert aus PID-25 (Geburtsreihenfolge) ist in `Patient.multipleBirthInteger` einzusetzen
 
-# Patienten Zusammenführung
+## Patienten Zusammenführung
 
 Durch eine ADT-A40 werden 2 Patienten Instanzen zusammengeführt.
 
@@ -167,3 +170,37 @@ Suche veralteten Patienten und setzt Verknüpfung auf neuen gültigen Patienten 
 
 * PID-2 = ab dem Zeitpunkt der A40 Nachricht gültige PID
 * MRG-1 = alte PID - Ressource bekommt Referenz zur neuen Ressource
+
+# Logik für HL7 Nachrichtentypen
+Um Datenverlust zu vermeiden, sollte sich Art der Anlage einer Patientenressource nach dem Nachrichtentyp richten.
+
+
+| ADT-Typ | Art der Anlage     | Notiz                              |
+|---------|--------------------|------------------------------------|
+| A01     | Update-As-Create   |                                    |
+| A02     | Conditional-Create | IN1, IN2, DG1 fehlen               |
+| A03     | Conditional-Create | IN1 und IN2 fehlen                 |
+| A04     | Update-As-Create   |                                    |
+| A05     | Update-As-Create   |                                    |
+| A06     | Update-As-Create   |                                    |
+| A07     | Update-As-Create   |                                    |
+| A08     | Update-As-Create   |                                    |
+| A11     | ignore             | Storno                             |
+| A12     | ignore             | Storno                             |
+| A13     | ignore             | Storno                             |
+| A14     | ignore             | Geplante Aufnahme                  |
+| A16     | ignore             |                                    |
+| A21     | ignore             | Anfang Geplante Abwesenheit        |
+| A22     | ignore             | Ende Geplante Abwesenheit          |
+| A27     | ignore             | Storno                             |
+| A29     | Delete             | Löschen einer Person               |
+| A31     | Conditional-Create | IN1 und IN2 fehlen                 |
+| A34     | FHIR-PATCH         | nur PID Angaben                    |
+| A38     | ignore             | Storno A05                         |
+| A40     | FHIR-PATCH         | nur PID Angaben                    |
+| A45     | NOT-IMPLEMENTED    | Sollte nicht vorkommen  -> Fehler  |  
+| A47     | NOT-IMPLEMENTED    | Sollte nicht vorkommen  -> Fehler  |
+| A52     | ignore             | Storno Anfang Geplante Abwesenheit |
+| A53     | ignore             | Storno Ende Geplante Abwesenheit   |
+| sonst   | NOT-IMPLEMENTED    | Sollte nicht vorkommen  -> Fehler  |
+
