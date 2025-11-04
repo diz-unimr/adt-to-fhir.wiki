@@ -92,16 +92,15 @@ Inhalte.
   Bewegungskennung.
 
 **Besonderheiten ZBE-4**
-Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Ein
-Storno eines Stornos gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
+Nachrichten A11, A12, A13 sind Werte *INSERT* & *UPDATE* wie *DELETE* zu verstehen, es wird ein Storno durchgeführt. Eine
+Stornierung einer Stornierung gibt es nicht, das wäre eine erneute Anlage mit einem anderen Nachrichtentyp.
 
 ## Automatisch generierte Besuchstage
 
 Für die Abrechnung muss manchmal ein Besuchstag mit einer Prozedur oder Diagnose verknüpft werden. Manchmal muss dieser
 Besuchstag speziell erzeugt werden, ins Besondere kommt dies bei Vor- und nachstationären Fällen vor. *automatischen
 Besuchstagen* fehlt die Angabe eines Ortes via `PV1-3.*` damit lässt sich keine `Location` referenzieren und eventuelle
-keine
-Fachabteilung ableiten, sollte der Fachabteilungsschlüssel fehlen.
+keine Fachabteilung ableiten, sollte der Fachabteilungsschlüssel fehlen.
 Derzeit kann aus unserer Sicht auf eine Übernahme von *automatischen Besuchstagen* in unsere Forschungsdaten verzichtet
 werden.
 
@@ -246,6 +245,12 @@ einmal identifizieren.
 
 1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
 2. Referenz auf Einrichtungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
+
+**Hinweis**
+
+Es wird ebenfalls der Fachabteilungsschlüssel benötigt.
+Leider wird für ambulate Besuchstage (A04) keine Fachabteilung übermittelt, daher müssen wir über
+Fachabteilungskürzel / Institutskürzel aus `PV1-3.4` und `PV1-3.5` auf den Fachabteilungsschlüssel nach §301 schließen.
 
 **Versorgungsstellenkontakt:**
 
