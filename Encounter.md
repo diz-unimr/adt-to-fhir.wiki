@@ -25,8 +25,8 @@ Bei einer Neuverarbeitung der Rohdaten müssen alte Ressourcen zuvor gelöscht w
 | Encounter.period.end                           | 	Fall.Einrichtungskontakt.Enddatum                                                | `PV1-45.1` -> Entlassungszeitpunkt; `ZBE-3.1` Ende der Bewegung                                                                                                                                                                    |
 | Encounter.serviceType	                         | Fachabteilung(-disziplin) nur Abteilungskontakt und Versorgungsstellenkontakt     | Falls vorhanden bevorzugt `PV1.39.1` nutzen. Sonst muss über Fachabteilungskürzel oder Kostenstelle `PV1-3.X` abgeleitet werden.                                                                                                   |
 | Encounter.reasonCode                           | 	Fall.Einrichtungskontakt.Aufnahmegrund                                           | `PV2-3.1` Bst.: `01^KH-Behandlung,(Schlüssel 1 GSG) vollstat.^301`                                                                                                                                                                 |
-| Encounter.extension:Aufnahmegrund	             | Aufnahmegrund                                                                     |                                                                                                                                                                                                                                    |
-| Encounter.hospitalization.dischargeDisposition | 	Fall.Einrichtungskontakt.Entlassungsgrund beachte hier auch zugehörige Extension | `PV1-36.1` (1. & 2. Stelle) + `PV1-41.1` (3. Stelle)                                                                                                                                                                               |
+| Encounter.extension:Aufnahmegrund	             | Aufnahmegrund                                                                     | `PV1-4.1`                                                                                                                                                                                                                          |
+| Encounter.hospitalization.dischargeDisposition | 	Fall.Einrichtungskontakt.Entlassungsgrund beachte hier auch zugehörige Extension | `PV1-36.1` (1. & 2. Stelle) + `PV1-40.1` (3. Stelle)                                                                                                                                                                               |
 | Encounter.diagnosis.condition	                 | Referenz auf Diagnose                                                             | **siehe Abschnitt unten**                                                                                                                                                                                                          |
 | Encounter.diagnosis.use.coding                 | Diagnose(-sub)typ                                                                 | **siehe Abschnitt unten**                                                                                                                                                                                                          |
 | Encounter.hospitalization.admitSource	         | Fall.Einrichtungskontakt.Aufnahmeanlass                                           | `PV1-4` Aufnahmeart Bsp: `R^^HL7~01^Normalfall^301`                                                                                                                                                                                |
@@ -35,6 +35,18 @@ Bei einer Neuverarbeitung der Rohdaten müssen alte Ressourcen zuvor gelöscht w
 | Encounter.subject	                             | Referenz Patient                                                                  | PID-2.1                                                                                                                                                                                                                            |
 | Encounter.identifier                           | Aufnahmenummer und Identifikator                                                  | PV1-19.1                                                                                                                                                                                                                           |
 | Encounter.serviceProvider                      | Verantwortliche Organisationseinheit                                              | `PV1-3.1`-> Station;`PV1-3.6`-> Kostenstelle; Krankenhaus IK Nummer                                                                                                                                                                |
+
+
+### Entlassung (dischargeDisposition)
+Hier ist das *Dokument Datenübermittlung nach § 301 Abs. 3 SGB V* heranzuziehen.
+
+1. Entlassfähigkeit `PV1-40` -> Entlassungs-/Verlegegrund 3. Stelle
+   1. `1` = arbeitsfähig
+   2. `2` = arbeitsunfähig
+   3. `9` = nicht erforderlich
+2. Entlassungsart `PV1-36`  -> Entlassungs-/Verlegegrund 1. u. 2. Stelle
+   1. Werte siehe Datenübermittlung nach § 301 Abs. 3 SGB V §301 
+
 
 # Logik
 
