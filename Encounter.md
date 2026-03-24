@@ -243,8 +243,8 @@ einmal identifizieren.
 
 **Abteilungskontakt:**
 
-1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
-2. Referenz auf Einrichtungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1.1}`
+2. Referenz auf Einrichtungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1.1}`
 
 **Hinweis**
 
@@ -254,8 +254,8 @@ Fachabteilungskürzel / Institutskürzel aus `PV1-3.4` und `PV1-3.5` auf den Fac
 
 **Versorgungsstellenkontakt:**
 
-1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-caresite-id/{ZBE-1}`
-2. Referenz auf Abteilungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1}`
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-caresite-id/{ZBE-1.1}`
+2. Referenz auf Abteilungskontakt über `partOf` via `{$LOCAL_BASIS_SYSTEM}/encounter-department-id/{ZBE-1.1}`
 
 # Diagnose Mapping
 
