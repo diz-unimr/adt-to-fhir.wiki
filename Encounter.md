@@ -239,7 +239,7 @@ einmal identifizieren.
 
 **Einrichtungskontakt:**
 
-1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{ZBE-1}`
+1. `usual`-Identifier `{$LOCAL_BASIS_SYSTEM}/encounter-admit-id/{Fallnummer}`
 
 **Abteilungskontakt:**
 
